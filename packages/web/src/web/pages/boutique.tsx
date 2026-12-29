@@ -52,11 +52,11 @@ const navLinks: { href: string; label: string; category?: CollectionCategory }[]
   { href: "/#histoire", label: "Notre histoire" },
   { href: "/#contact", label: "Contact" },
 ];
-const envies: Record<Moment, { text: string; motif: string; color: string }> = {
-  matin: { text: "Mangue passion, citron, ananas", motif: "ananas", color: "#6fcfbd" },
-  dessert: { text: "Patate douce, café, banane", motif: "patate", color: "#ffc62e" },
-  verre: { text: "Bissap, faham, fleurs", motif: "bissap", color: "#ffc9d6" },
-  cuisine: { text: "Ail, gingembre, nigelle", motif: "ail-gingembre", color: "#ff9f45" },
+const envies: Record<Moment, { text: string; id: string }> = {
+  matin: { text: "Mangue passion, citron, ananas", id: "mangue" },
+  dessert: { text: "Patate douce, café, banane", id: "patate" },
+  verre: { text: "Bissap, faham, fleurs", id: "bissap" },
+  cuisine: { text: "Ail, gingembre, nigelle", id: "ail-gingembre" },
 };
 const pageTitles = { guide: "Guide des sirops", recettes: "Idées recettes" };
 const searchable = (text: string) =>
@@ -237,7 +237,28 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
       <p className="announcement">Livraison à {DELIVERY_LOCATIONS}</p>
       <header className="header" id="accueil">
         <div className="shell">
+        <div className="header-actions">
+          <button
+            className="menu-button"
+            aria-label="Menu"
+            aria-expanded={mobileMenu}
+            onClick={() => setMobileMenu((v) => !v)}
+          >
+            <Menu size={22} strokeWidth={1.5} />
+          </button>
+          {!page && <button
+            className="search-toggle"
+            aria-label="Rechercher un produit"
+            onClick={() => {
+              navigate("all");
+              searchInput.current?.focus({ preventScroll: true });
+            }}
+          >
+            <Search size={20} strokeWidth={1.5} />
+          </button>}
+        </div>
         <a href={page ? "/" : "#accueil"} className="brand">
+          <img src="/images/monogramme-celine.png" alt="" width={242} height={284} />
           Les Secrets de Céline
         </a>
         <nav className={mobileMenu ? "nav mobile-open" : "nav"}>
@@ -253,30 +274,13 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
           ))}
         </nav>
         <div className="header-actions">
-          {!page && <button
-            className="search-toggle"
-            aria-label="Rechercher un produit"
-            onClick={() => {
-              navigate("all");
-              searchInput.current?.focus({ preventScroll: true });
-            }}
-          >
-            <Search size={21} />
-          </button>}
           <button
             className="cart-button"
             onClick={() => setCartOpen(true)}
             aria-label={`Ouvrir le panier, ${count} articles`}
           >
-            <ShoppingBag size={21} />
+            <ShoppingBag size={20} strokeWidth={1.5} />
             <span>{count}</span>
-          </button>
-          <button
-            className="menu-button"
-            aria-label="Menu"
-            onClick={() => setMobileMenu((v) => !v)}
-          >
-            <Menu />
           </button>
         </div>
         </div>
@@ -291,17 +295,17 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
             <section className="hero">
               <div className="hero-copy">
                 <h1>La Réunion, à la petite cuillère</h1>
-                <p>Les confitures, la gelée et les sirops de Céline, à Saint-Joseph.</p>
+                <p>Confitures, gelée de café Bourbon Pointu et sirops, à Saint-Joseph.</p>
                 <div className="hero-actions">
-                  <button className="button dark" onClick={() => navigate("all")}>Voir la boutique</button>
+                  <button className="button dark" onClick={() => navigate("all")}>Découvrir la collection</button>
                   <a className="button light" href="#coffrets">Offrir un coffret</a>
                 </div>
               </div>
               <img
-                src="/images/v2/hero.webp"
-                alt="Illustration de la gamme : confitures mangue passion, patate douce et ananas, entourées de sirops"
-                width={2400}
-                height={1344}
+                src="/images/luxe/coffret-gouter-creole.webp"
+                alt="Coffret cadeau réunissant une confiture ananas mangue papaye, une crème de patate douce et un sirop de bissap"
+                width={1144}
+                height={1504}
               />
             </section>
             {orderId && order.data?.status !== "PAID" && (
@@ -319,19 +323,19 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
               </div>
             )}
             <section className="envies shell" aria-labelledby="envies-title">
-              <h2 id="envies-title">De quoi avez-vous envie&nbsp;?</h2>
+              <h2 id="envies-title">Une saveur pour chaque moment</h2>
               <div>
                 {moments.map(({ id, label }) => (
-                  <button key={id} style={{ background: envies[id].color }} onClick={() => chooseMoment(id)}>
+                  <button key={id} onClick={() => chooseMoment(id)}>
+                    <img src={`/images/luxe/${envies[id].id}.webp`} alt="" width={1200} height={1200} loading="lazy" />
                     <strong>{label}</strong>
                     <span>{envies[id].text}</span>
-                    <img src={`/images/v2/motif-${envies[id].motif}.svg`} alt="" width={300} height={300} />
                   </button>
                 ))}
               </div>
             </section>
             <section className="collection shell" id="collection" aria-labelledby="collection-title">
-              <h2 id="collection-title">Toute la gamme</h2>
+              <h2 id="collection-title">La collection</h2>
               <div className="collection-toolbar">
                 <div className="tabs" role="tablist" aria-label="Catégories de produits">
                   {collectionTabs.map(({ id, label }) => (
@@ -404,7 +408,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                 })}
                 {visible.length === products.length && (
                   <a className="product-gift" href="#coffrets">
-                    <img src="/images/v2/coffret-gouter-creole.webp" alt="" loading="lazy" />
+                    <img src="/images/luxe/coffret-signature-celine.webp" alt="" loading="lazy" />
                     <span><strong>Vous n’arrivez pas à choisir&nbsp;?</strong>Réunissez-les dans un coffret <ArrowRight size={18} aria-hidden="true" /></span>
                   </a>
                 )}
@@ -423,7 +427,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                   </button>
                 </div>
               )}
-              <p className="visuels-note">Visuels d’illustration : l’étiquette et la couleur du produit reçu peuvent différer.</p>
+              <p className="visuels-note">Visuels reconstitués avec l’aide de l’IA : l’étiquette et la couleur du produit reçu peuvent différer.</p>
             </section>
             <Coffrets onAdd={addCoffret} />
             <section className="vedette" aria-labelledby="vedette-title">
@@ -453,8 +457,10 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                 <a href="tel:+262693867350" className="button dark">Appeler Céline</a>
               </div>
               <img
-                src="/images/v2/famille.webp"
-                alt="Illustration de deux confitures et de deux sirops de Céline"
+                src="/images/hero-tropicale.jpg"
+                alt="Fruits de la passion, mangue, caramboles et physalis sur une table en bois"
+                width={1024}
+                height={768}
                 loading="lazy"
               />
             </section>
@@ -548,7 +554,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
               <FormatSelect product={selected} value={selectedFormat.id} onChange={(id) => chooseFormat(selected, id)} />
               <strong className="detail-price">{money(selectedFormat.price)}</strong>
               <p className="small-note">
-                {selected.generated ? "Image de synthèse : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
+                {selected.generated ? "Visuel reconstitué avec l’aide de l’IA : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
                 conservation : contactez Céline avant achat.
               </p>
               <button className="button dark" onClick={() => add(selectedFormat)}>

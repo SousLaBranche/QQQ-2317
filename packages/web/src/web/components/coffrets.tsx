@@ -67,7 +67,7 @@ export function Coffrets({ onAdd }: { onAdd: (line: CoffretLine) => void }) {
       <div className="shell">
         <div className="coffrets-intro">
           <div>
-            <h2 id="coffrets-title">Une boîte de soleil à offrir</h2>
+            <h2 id="coffrets-title">Les coffrets à offrir</h2>
             <p>Choisissez un coffret prêt à offrir ou personnalisez-le avec vos confitures et sirops préférés.</p>
           </div>
           <button className="button dark" onClick={(event) => edit(coffrets[0], event.currentTarget)}>Composer mon coffret <ArrowRight size={18} aria-hidden="true" /></button>
@@ -78,7 +78,7 @@ export function Coffrets({ onAdd }: { onAdd: (line: CoffretLine) => void }) {
             if (!line) return null;
             return (
               <article key={coffret.id} className={`coffret-card ${coffret.id}`}>
-                <img src={coffret.image} alt={`Illustration du coffret ${coffret.name}`} width={1200} height={1320} loading="lazy" />
+                <img src={coffret.image} alt={`Coffret ${coffret.name}`} width={1144} height={1504} loading="lazy" />
                 <div className="coffret-card-copy">
                   <p className="coffret-label">{coffret.label}</p>
                   <div className="coffret-card-title"><h3>{coffret.name}</h3><strong>{money(line.price)}</strong></div>
@@ -92,7 +92,7 @@ export function Coffrets({ onAdd }: { onAdd: (line: CoffretLine) => void }) {
             );
           })}
         </div>
-        <p className="coffrets-note">Visuels d’illustration, prix hors livraison.</p>
+        <p className="coffrets-note">Visuels reconstitués avec l’aide de l’IA, prix hors livraison.</p>
       </div>
       {editing && <CoffretBuilder model={editing} onClose={close} onAdd={onAdd} />}
     </section>

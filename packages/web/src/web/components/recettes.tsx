@@ -10,7 +10,7 @@ export function RecettesApercu() {
     <section className="recettes-apercu shell" aria-labelledby="recettes-apercu-title">
       <div className="section-heading">
         <div>
-          <h2 id="recettes-apercu-title">Et si on cuisinait avec ?</h2>
+          <h2 id="recettes-apercu-title">Quelques idées pour les servir</h2>
         </div>
         <a className="text-link" href="/recettes">Toutes les idées recettes <ArrowRight size={18} aria-hidden="true" /></a>
       </div>

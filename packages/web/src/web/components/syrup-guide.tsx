@@ -56,8 +56,9 @@ export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => v
           const draft = botanicalDrafts[product.id];
           if (!tasting) return null;
           return (
-            <article key={product.id} className="syrup-guide-card" style={{ background: product.color }}>
-              <img src={`/images/v2/motif-${product.id}.svg`} alt="" width={150} height={150} loading="lazy" />
+            <article key={product.id} className="syrup-guide-card">
+              <img src={product.image} alt="" width={1200} height={1200} loading="lazy" />
+              <div>
               <h3>{draft?.title ?? product.name}</h3>
               {draft ? <p>{draft.description}</p> : (
                 <>
@@ -68,6 +69,7 @@ export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => v
               <button type="button" className="syrup-guide-link" onClick={() => onDiscover(product)} aria-label={`Voir la fiche ${product.name}`}>
                 Voir le sirop <ArrowRight size={14} aria-hidden="true" />
               </button>
+              </div>
             </article>
           );
         })}

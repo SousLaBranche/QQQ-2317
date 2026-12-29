@@ -24,18 +24,15 @@ Les 14 visuels individuels (gelée comprise) utilisent la même police serif gra
 
 Ordre des rubriques : Tout découvrir (ouvert par défaut), Les confitures, Les sirops, Produits phares. La sélection Produits phares reste composée de la gelée de café Bourbon Pointu, de la crème de patate douce violette et du sirop ail gingembre curcuma. Les cartes d’origine sont réutilisées avec leurs visuels, formats et tarifs, sans sortir les produits de leurs catégories.
 
-## Identité « lambrequin » (proposition en cours, remplace la palette et les visuels décrits plus haut)
+## Identité « maison » (proposition en cours, à valider)
 
-Aaron a donné carte blanche pour refaire les images, les étiquettes et le site. Motif central : la dentelle des toits créoles (lambrequin), présente en haut de chaque étiquette et entre les grandes sections du site (`/images/v2/lambrequin.svg`, utilisé en masque CSS).
+Aaron a refusé les rendus 3D (« ne fait pas pro ») et préfère les anciennes photos. Il veut une impression de luxe et de qualité.
 
-- **Couleurs** : mangue #ffc62e, bissap #8c0f35, encre #3d0a1e, goyave #ffc9d6, lagon #8fd6cd, fond blanc. Chaque produit a sa couleur de scène (`color` dans `catalog.ts`).
-- **Caractères** : Caprasimo pour les titres, les noms de produits et les étiquettes ; Figtree pour le reste. Fichiers dans `public/fonts` (licence OFL).
-- **Étiquettes** : bandeau « Les Secrets de Céline », lambrequin, illustration en papier découpé, nom du produit. Le logo La Réunion, le ruban « Fabrication artisanale », le SIRET et les mentions légales n’y figurent pas : à décider et à compléter avant impression.
-- **Images** : rendus 3D de synthèse dans `/images/v2`, à présenter comme des illustrations tant que les nouvelles étiquettes ne sont pas imprimées. Aucun ingrédient ni bienfait ajouté.
-- **Accueil** : affiche, envies, gamme complète (4 colonnes, 2 sur mobile), coffrets, gelée en vedette, recettes, histoire, commande, questions, contact. « Tout découvrir » et « Produits phares » restent des onglets.
-- **Contenus** : dégustations et recettes dans `src/degustation.ts` ; recettes à essayer par Céline avant publication.
-
-Références étudiées : La Chambre aux Confitures et Sous Chef (organisation), Jammed (une palette et un fruit par parfum), TRIP (entrée par envie), Momofuku Goods et Fly By Jing (recettes à côté des produits).
+- **Couleurs** : ivoire `#fbf9f4`, lin `#f2ecdf`, brun café `#2b2019`, or `#86641f` (texte) et `#d9c08a` (sur fond sombre). Pas d'aplats vifs : la couleur vient des photos.
+- **Caractères** : Cormorant Garamond pour les titres, Jost pour le reste. Fichiers dans `public/fonts` (licence OFL).
+- **Formes** : angles droits, filets fins, beaucoup d'espace. Pas de pastilles arrondies ni de motifs décoratifs.
+- **Images** : `/images/luxe` = photos d'origine avec une étiquette redessinée (monogramme officiel, filet or, illustration de l'étiquette d'origine). Étiquettes au stade de projet, non imprimées. Les photos avec l'ancienne étiquette restent dans `/images`. Aucun ingrédient ni bienfait ajouté.
+- **Ton** : sobre et factuel, sans promesse non vérifiée (« d'exception », « le meilleur »).
 
 ## Lisibilité web
 

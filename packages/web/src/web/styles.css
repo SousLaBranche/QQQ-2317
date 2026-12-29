@@ -44,8 +44,8 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #3d0a1e;
+  --background: #fbf9f4;
+  --foreground: #2b2019;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
