@@ -441,7 +441,6 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                       >
                         <ProductImage product={p} />
                         <span className="size-pill">{format.size}</span>
-                        {p.generated && <span className="visual-caption">Visuel reconstitué</span>}
                         {p.id === featuredIds[0] && (category === "phares" || category === "confitures") && (
                           <span className="discovery-pill">À découvrir</span>
                         )}
@@ -614,8 +613,9 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
               <p>{selected.note}</p>
               <FormatSelect product={selected} value={selectedFormat.id} onChange={(id) => chooseFormat(selected, id)} />
               <strong className="detail-price">{money(selectedFormat.price)}</strong>
+              {selected.ingredients && <p className="detail-ingredients"><strong>Ingrédients :</strong> {selected.ingredients}.</p>}
               <p className="small-note">
-                {selected.generated ? "Visuel reconstitué avec l’aide de l’IA : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
+                {selected.generated ? "Image d’illustration créée avec l’aide de l’IA." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. {selected.ingredients ? "Allergènes" : "Ingrédients, allergènes"} et
                 conservation : contactez Céline avant achat.
               </p>
               <button className="button forest" onClick={() => add(selectedFormat)}>

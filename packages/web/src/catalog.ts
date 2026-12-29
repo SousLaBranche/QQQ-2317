@@ -7,6 +7,8 @@ export type Product = {
   kind?: "gelée";
   size: string;
   note: string;
+  // Communiqués par Aaron, à faire valider par Céline. Absent = à demander à Céline.
+  ingredients?: string;
   image?: string;
   imageFit?: "contain";
   generated?: boolean;
@@ -33,6 +35,7 @@ export const products: Product[] = [
     price: 450,
     size: "60 g",
     note: "La douceur, dans une couleur inattendue.",
+    ingredients: "patate douce violette, sucre de canne, eau, citron galet, vanille",
     image: "/images/patate-style-coffrets.webp",
     generated: true,
     color: "#dcd1df",
@@ -44,6 +47,7 @@ export const products: Product[] = [
     price: 450,
     size: "60 g",
     note: "Une rencontre ensoleillée et pleine de caractère.",
+    ingredients: "mangue, fruit de la passion, sucre de canne, eau",
     image: "/images/mangue-style-coffrets.webp",
     generated: true,
     color: "#eddfb4",
@@ -55,6 +59,7 @@ export const products: Product[] = [
     price: 450,
     size: "60 g",
     note: "Une touche de soleil à l’heure du petit-déjeuner.",
+    ingredients: "citron, sucre de canne, eau",
     image: "/images/citron-style-coffrets.webp",
     generated: true,
     color: "#e4e5c7",
@@ -66,6 +71,7 @@ export const products: Product[] = [
     price: 450,
     size: "60 g",
     note: "Un duo gourmand aux accents tropicaux.",
+    ingredients: "banane, fruit de la passion, sucre de canne, eau",
     image: "/images/banane-style-coffrets.webp",
     generated: true,
     color: "#e9ddbd",
@@ -77,6 +83,7 @@ export const products: Product[] = [
     price: 450,
     size: "60 g",
     note: "Trois fruits, une invitation au voyage.",
+    ingredients: "ananas, mangue, papaye, sucre de canne, eau",
     image: "/images/ananas-style-coffrets.webp",
     generated: true,
     color: "#e8d2b8",
@@ -88,6 +95,7 @@ export const products: Product[] = [
     price: 1500,
     size: "100 ml",
     note: "Une saveur à découvrir, tout simplement.",
+    ingredients: "eau, faham, sucre de canne",
     image: "/images/faham-titre-agrandi.webp",
     generated: true,
     color: "#d5ded1",
@@ -99,6 +107,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Une parenthèse florale dans votre verre.",
+    ingredients: "eau, fleurs jaunes, sucre de canne",
     image: "/images/fleur-jaune-style-coffrets.webp",
     generated: true,
     color: "#eee0b4",
@@ -121,6 +130,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Trois plantes, une association pleine de caractère !\n\nUne association de trois ingrédients emblématiques de la tradition végétale. L'ail, le gingembre et le curcuma sont appréciés pour leur richesse en composés naturels, notamment l'allicine, les gingérols et les curcuminoïdes.",
+    ingredients: "eau, ail, gingembre, curcuma, sucre de canne",
     image: "/images/ail-gingembre-style-coffrets.webp",
     generated: true,
     color: "#e7d8be",
@@ -132,6 +142,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Une recette qui sort des sentiers battus.",
+    ingredients: "eau, ail, sucre de canne",
     image: "/images/ail-style-coffrets.webp",
     generated: true,
     color: "#e5e1d5",
@@ -143,6 +154,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Une escapade aux notes florales.",
+    ingredients: "eau, bissap, sucre de canne",
     image: "/images/bissap-style-coffrets.webp",
     generated: true,
     color: "#e3cdd0",
@@ -154,6 +166,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Une saveur singulière pour les curieux.",
+    ingredients: "eau, nigelle, sucre de canne",
     image: "/images/nigelle-style-coffrets.webp",
     generated: true,
     color: "#dbd7cf",
@@ -165,6 +178,7 @@ export const products: Product[] = [
     price: 700,
     size: "100 ml",
     note: "Une découverte végétale à savourer.",
+    ingredients: "eau, orthosiphon, sucre de canne",
     image: "/images/orthosiphon-style-coffrets.webp",
     generated: true,
     color: "#dbe0d0",

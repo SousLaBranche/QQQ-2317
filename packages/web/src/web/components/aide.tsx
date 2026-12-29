@@ -16,8 +16,8 @@ const questions = [
   { q: "Puis-je payer en ligne ?", a: "Non, pas pour le moment. Passez commande par téléphone ou par e-mail : Céline vous indiquera comment régler." },
   { q: "Quels formats proposez-vous ?", a: "Les confitures et la gelée existent en pots de 60 g et de 100 g. Les sirops sont en bouteilles de 100 ml." },
   { q: "Puis-je composer mon propre coffret ?", a: "Oui. Choisissez un coffret, puis « Personnaliser » : vous sélectionnez chaque pot et le sirop, et le prix se met à jour." },
-  { q: "Où trouver les ingrédients et les allergènes ?", a: "Demandez-les à Céline avant votre achat, au 06 93 86 73 50 ou par e-mail, ainsi que les conseils de conservation." },
-  { q: "Les photos montrent-elles les vrais produits ?", a: "Les visuels des produits ont été reconstitués avec l’aide de l’IA. La couleur, l’étiquette et la présentation peuvent donc différer du pot ou de la bouteille que vous recevrez." },
+  { q: "Où trouver les ingrédients et les allergènes ?", a: "Les ingrédients figurent sur la fiche de la plupart des produits. Pour les allergènes, la conservation ou un ingrédient non indiqué, demandez à Céline avant votre achat, au 06 93 86 73 50 ou par e-mail." },
+  { q: "Les photos montrent-elles les vrais produits ?", a: "Ce sont des images d’illustration, créées avec l’aide de l’IA à partir des produits de Céline. La couleur et l’étiquette du pot ou de la bouteille peuvent légèrement varier." },
 ];
 
 export function CommentCommander() {
