@@ -1,40 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { products, type Product } from "../../catalog";
-
-const tastings: Record<string, { quality: string; serving: string }> = {
-  faham: {
-    quality: "Une saveur florale qui change des sirops fruités.",
-    serving: "Essayez-le avec de l’eau pétillante et des glaçons pour laisser ressortir son parfum.",
-  },
-  "fleur-jaune": {
-    quality: "Un sirop à découvrir pour ses notes florales.",
-    serving: "Versez-en un filet sur une salade de fruits ou dans une limonade maison.",
-  },
-  clitoria: {
-    quality: "Une touche florale pour varier les boissons sans alcool.",
-    serving: "Servez-le dans un verre transparent avec de l’eau pétillante et des glaçons.",
-  },
-  "ail-gingembre": {
-    quality: "Le caractère de l’ail rencontre le piquant du gingembre et les notes terreuses du curcuma.",
-    serving: "Essayez-en un filet dans une marinade ou une vinaigrette au citron.",
-  },
-  ail: {
-    quality: "Un contraste sucré-salé qui met en valeur le goût de l’ail.",
-    serving: "Badigeonnez-en des légumes rôtis ou ajoutez-en à une sauce au yaourt.",
-  },
-  bissap: {
-    quality: "Des notes florales et acidulées qui rappellent l’hibiscus.",
-    serving: "Allongez-le d’eau bien fraîche et ajoutez quelques feuilles de menthe.",
-  },
-  nigelle: {
-    quality: "Un profil épicé qui change des parfums classiques.",
-    serving: "Essayez-en un filet dans une vinaigrette, avec du citron et de l’huile d’olive.",
-  },
-  orthosiphon: {
-    quality: "Des notes végétales pour qui aime les saveurs herbacées.",
-    serving: "Goûtez-le dilué dans de l’eau fraîche ou ajoutez-en un trait à un thé glacé.",
-  },
-};
+import { tastings } from "../../degustation";
 
 declare const __SHOW_GUIDE_DRAFTS__: boolean;
 
@@ -63,10 +29,6 @@ const botanicalDrafts: Partial<Record<string, { title: string; description: stri
   "fleur-jaune": {
     title: "Sirop de fleur jaune",
     description: "La fleur jaune réunionnaise (Hypericum lanceolatum) est une plante traditionnellement appréciée dans la pharmacopée créole. Elle contient des flavonoïdes et des polyphénols étudiés pour leurs propriétés antioxydantes. Une plante du patrimoine local qui met à l'honneur la tradition botanique réunionnaise.",
-  },
-  clitoria: {
-    title: "Sirop de bleuet",
-    description: "Le bleuet est une fleur appréciée pour ses pigments naturels et ses composés végétaux. Ses anthocyanes et flavonoïdes présentent une activité antioxydante étudiée en laboratoire. Une préparation florale délicate qui valorise la richesse des plantes.",
   },
 } : {};
 

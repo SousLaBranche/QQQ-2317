@@ -22,6 +22,9 @@ import { Coffrets } from "../components/coffrets";
 import { DELIVERY_EXPANSION, DELIVERY_LOCATIONS, deliveryZones } from "../../delivery";
 import { DeliveryGuide, DeliveryMethod } from "../components/delivery-guide";
 import { SyrupGuide } from "../components/syrup-guide";
+import { CommentCommander, Questions } from "../components/aide";
+import { RecettesApercu, RecettesPage } from "../components/recettes";
+import { moments, recettes, tastings, type Moment } from "../../degustation";
 import { useOrderStatus } from "../queries/shop";
 
 const CONTACT_EMAIL = "lessecretsdecelinepro@gmail.com";
@@ -42,6 +45,26 @@ const collectionTabs: { id: CollectionCategory; label: string }[] = [
   { id: "sirops", label: "Les sirops" },
   { id: "phares", label: "Produits phares" },
 ];
+const navLinks: { href: string; label: string; category?: CollectionCategory }[] = [
+  { href: "/?categorie=confitures#collection", label: "Les confitures", category: "confitures" },
+  { href: "/?categorie=sirops#collection", label: "Les sirops", category: "sirops" },
+  { href: "/#coffrets", label: "Les coffrets" },
+  { href: "/recettes", label: "Recettes" },
+  { href: "/guide-des-sirops", label: "Guide des sirops" },
+  { href: "/#histoire", label: "Notre histoire" },
+  { href: "/#contact", label: "Contact" },
+];
+const univers: { title: string; text: string; image: string; href: string; category?: CollectionCategory }[] = [
+  { title: "Confitures", text: "À tartiner, à partager", image: "/images/mangue-style-coffrets.webp", href: "#collection", category: "confitures" },
+  { title: "Sirops", text: "Au verre et en cuisine", image: "/images/bissap-style-coffrets.webp", href: "#collection", category: "sirops" },
+  { title: "Coffrets", text: "Prêts à offrir ou à composer", image: "/images/coffret-gouter-creole.webp", href: "#coffrets" },
+  { title: "Recettes", text: "Des idées toutes simples", image: "/images/hero-tropicale.jpg", href: "/recettes" },
+];
+// Mélange confitures et sirops affiché avant « Voir tous les produits ».
+const previewIds = ["gelee-cafe-bourbon-pointu", "patate", "mangue", "bissap", "faham", "ail-gingembre"];
+const pageTitles = { guide: "Guide des sirops", recettes: "Idées recettes" };
+const searchable = (text: string) =>
+  text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 function FormatSelect({ product, value, onChange }: {
   product: Product;
@@ -76,13 +99,15 @@ function ProductImage({ product }: { product: Product }) {
     </div>
   );
 }
-export default function Boutique({ guide = false }: { guide?: boolean }) {
+export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
   const [category, setCategory] = useState<CollectionCategory>(() => {
     const requested = new URLSearchParams(window.location.search).get("categorie");
     return collectionTabs.find(({ id }) => id === requested)?.id ?? "all";
   });
   const [search, setSearch] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [moment, setMoment] = useState<Moment | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [cart, setCart] = useState<Cart>(() => {
     try {
@@ -111,18 +136,19 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
   const productDialog = useRef<HTMLDialogElement>(null);
   const infoDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (guide) {
+    const hash = window.location.hash.slice(1);
+    if (page) {
       const previousTitle = document.title;
-      document.title = "Guide des sirops | Les Secrets de Céline";
+      document.title = `${pageTitles[page]} | Les Secrets de Céline`;
+      if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
       return () => { document.title = previousTitle; };
     }
-    const hash = window.location.hash.slice(1);
     if (hash === "guide-des-sirops") {
       window.location.replace("/guide-des-sirops");
       return;
     }
     if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
-  }, [guide]);
+  }, [page]);
   useEffect(() => {
     localStorage.setItem("celine-cart", JSON.stringify(cart));
   }, [cart]);
@@ -193,13 +219,21 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
   };
   const navigate = (cat: CollectionCategory) => {
     setCategory(cat);
+    setMoment(null);
     setSearch("");
     setMobileMenu(false);
     document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
   };
-  const visible = productsByCategory[category].filter((product) =>
-    product.name.toLocaleLowerCase("fr").includes(search.toLocaleLowerCase("fr")),
+  const matching = productsByCategory[category].filter((product) =>
+    (!moment || tastings[product.id]?.moment === moment) && searchable(product.name).includes(searchable(search.trim())),
   );
+  const preview = category === "all" && !moment && !search && !showAll;
+  const visible = preview ? products.filter((product) => previewIds.includes(product.id)) : matching;
+  const selectedTasting = selected && tastings[selected.id];
+  const selectedRecipe = selected && recettes.find((recette) => recette.productId === selected.id);
+  const alsoLike = selectedTasting
+    ? products.filter((product) => product.id !== selected.id && tastings[product.id]?.moment === selectedTasting.moment).slice(0, 2)
+    : [];
   return (
     <>
       <div className="announcement">
@@ -209,41 +243,31 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
         </span>
       </div>
       <header className="header shell" id="accueil">
-        <a href={guide ? "/" : "#accueil"} className="brand">
+        <a href={page ? "/" : "#accueil"} className="brand">
           <img className="brand-mark" src="/images/monogramme-celine.png" alt="" width={242} height={284} />
           <span>
             Les Secrets de Céline<small>CONFITURES & SIROPS</small>
           </span>
         </a>
         <nav className={mobileMenu ? "nav mobile-open" : "nav"}>
-          {collectionTabs.map(({ id, label }) => (
+          {navLinks.map(({ href, label, category: target }) => (
             <a
-              key={id}
-              href={guide ? (id === "all" ? "/#collection" : `/?categorie=${id}#collection`) : "#collection"}
-              onClick={guide ? undefined : () => navigate(id)}
+              key={label}
+              href={page || !target ? href : "#collection"}
+              aria-current={page && href === window.location.pathname ? "page" : undefined}
+              onClick={() => (page || !target ? setMobileMenu(false) : navigate(target))}
             >
               {label}
             </a>
           ))}
-          <a href={guide ? "/#coffrets" : "#coffrets"} onClick={() => setMobileMenu(false)}>Les coffrets</a>
-          <a href="/guide-des-sirops" aria-current={guide ? "page" : undefined} onClick={() => setMobileMenu(false)}>
-            Guide des sirops
-          </a>
-          <a href={guide ? "/#histoire" : "#histoire"} onClick={() => setMobileMenu(false)}>
-            Notre histoire
-          </a>
-          <a href={guide ? "/#contact" : "#contact"} onClick={() => setMobileMenu(false)}>
-            Contact
-          </a>
         </nav>
         <div className="header-actions">
-          {!guide && <button
+          {!page && <button
             className="search-toggle"
             aria-label="Rechercher un produit"
             onClick={() => {
-              if (!searchOpen) setCategory("all");
-              setSearchOpen((v) => !v);
-              document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
+              navigate("all");
+              searchInput.current?.focus({ preventScroll: true });
             }}
           >
             <Search size={21} />
@@ -266,8 +290,10 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
         </div>
       </header>
       <main>
-        {guide ? (
+        {page === "guide" ? (
           <SyrupGuide onDiscover={setSelected} />
+        ) : page === "recettes" ? (
+          <RecettesPage onDiscover={setSelected} />
         ) : (
           <>
             <section className="hero shell">
@@ -287,6 +313,7 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                 <button className="button lemon" onClick={() => navigate("confitures")}>
                   Découvrir les confitures <ArrowRight size={18} />
                 </button>
+                <a className="hero-gift" href="#coffrets">Offrir un coffret</a>
                 <div className="hero-location">
                   <MapPin size={15} /> Saint-Joseph · La Réunion
                 </div>
@@ -331,6 +358,14 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                 </button>
               </div>
             )}
+            <nav className="univers shell" aria-label="Nos univers">
+              {univers.map(({ title, text, image, href, category: target }) => (
+                <a key={title} href={href} onClick={target ? () => navigate(target) : undefined}>
+                  <img src={image} alt="" width={600} height={600} />
+                  <span><strong>{title}</strong>{text}</span>
+                </a>
+              ))}
+            </nav>
             <section className="collection shell" id="collection">
               <div className="section-heading">
                 <div>
@@ -351,34 +386,49 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                       role="tab"
                       aria-selected={category === id}
                       className={category === id ? "active" : ""}
-                      onClick={() => setCategory(id)}
+                      onClick={() => {
+                        setCategory(id);
+                        setMoment(null);
+                      }}
                     >
                       {label} {id !== "all" && <span>{String(productsByCategory[id].length).padStart(2, "0")}</span>}
                     </button>
                   ))}
                 </div>
-                <span className="collection-count">{visible.length} douceurs à découvrir</span>
+                <span className="collection-count" aria-live="polite">{matching.length} {matching.length > 1 ? "douceurs" : "douceur"} à découvrir</span>
               </div>
-              {searchOpen && (
+              <div className="collection-filters">
+                <fieldset className="moment-chips" aria-label="Choisir selon le moment">
+                  <span>Une envie…</span>
+                  {moments.map(({ id, label }) => (
+                    <button
+                      key={id}
+                      aria-pressed={moment === id}
+                      onClick={() => {
+                        setCategory("all");
+                        setMoment(moment === id ? null : id);
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </fieldset>
                 <label className="search-field">
                   <Search size={18} />
                   <input
+                    ref={searchInput}
                     aria-label="Rechercher une saveur"
                     placeholder="Rechercher une saveur…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                   />
-                  <button
-                    aria-label="Fermer la recherche"
-                    onClick={() => {
-                      setSearch("");
-                      setSearchOpen(false);
-                    }}
-                  >
-                    <X size={18} />
-                  </button>
+                  {search && (
+                    <button type="button" aria-label="Effacer la recherche" onClick={() => setSearch("")}>
+                      <X size={18} />
+                    </button>
+                  )}
                 </label>
-              )}
+              </div>
               <div className="product-grid">
                 {visible.map((p) => {
                   const format = chosenFormat(p);
@@ -391,7 +441,6 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                       >
                         <ProductImage product={p} />
                         <span className="size-pill">{format.size}</span>
-                        {p.generated && <span className="visual-caption">Visuel reconstitué</span>}
                         {p.id === featuredIds[0] && (category === "phares" || category === "confitures") && (
                           <span className="discovery-pill">À découvrir</span>
                         )}
@@ -402,7 +451,7 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                       <button className="product-name" onClick={() => setSelected(p)}>
                         {p.name}
                       </button>
-                      <p>{p.note}</p>
+                      <p>{p.note.split("\n\n")[0]}</p>
                       <FormatSelect product={p} value={format.id} onChange={(id) => chooseFormat(p, id)} />
                       <div className="product-bottom">
                         <strong>{money(format.price)}</strong>
@@ -414,12 +463,18 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                   );
                 })}
               </div>
+              {preview && (
+                <button className="button forest show-all" onClick={() => setShowAll(true)}>
+                  Voir les {products.length} produits <ArrowDown size={18} />
+                </button>
+              )}
               {!visible.length && (
                 <div className="empty-results">
                   Aucune saveur ne correspond à votre recherche.
                   <button
                     onClick={() => {
                       setSearch("");
+                      setMoment(null);
                       setCategory("all");
                     }}
                   >
@@ -433,6 +488,7 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
               </div>
             </section>
             <Coffrets onAdd={addCoffret} />
+            <RecettesApercu />
             <section className="story shell" id="histoire">
               <div className="story-image">
                 <img
@@ -463,7 +519,9 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
                 </a>
               </div>
             </section>
+            <CommentCommander />
             <DeliveryGuide />
+            <Questions />
             <section className="contact shell" id="contact">
               <Flower2 size={42} strokeWidth={1} />
               <div>
@@ -482,24 +540,19 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
       </main>
       <footer className="footer shell">
         <div>
-          <a href={guide ? "/" : "#accueil"} className="footer-brand">
+          <a href={page ? "/" : "#accueil"} className="footer-brand">
             <img src="/images/logo-les-secrets-de-celine.png" alt="Les Secrets de Céline" width={407} height={393} loading="lazy" />
           </a>
           <p>Des confitures, des sirops. Et une île à savourer.</p>
         </div>
         <div>
-          {collectionTabs.map(({ id, label }) => (
-            <a
-              key={id}
-              href={guide ? (id === "all" ? "/#collection" : `/?categorie=${id}#collection`) : "#collection"}
-              onClick={guide ? undefined : () => navigate(id)}
-            >
+          {navLinks.map(({ href, label, category: target }) => (
+            <a key={label} href={page || !target ? href : "#collection"} onClick={page || !target ? undefined : () => navigate(target)}>
               {label}
             </a>
           ))}
-          <a href={guide ? "/#coffrets" : "#coffrets"}>Les coffrets</a>
-          <a href="/guide-des-sirops" aria-current={guide ? "page" : undefined}>Guide des sirops</a>
-          <a href={guide ? "/#contact" : "#contact"}>Contact</a>
+          <a href="/#commander">Comment commander</a>
+          <a href="/#questions">Vos questions</a>
         </div>
         <div>
           <MapPin size={15} /> Saint-Joseph, La Réunion
@@ -560,13 +613,32 @@ export default function Boutique({ guide = false }: { guide?: boolean }) {
               <p>{selected.note}</p>
               <FormatSelect product={selected} value={selectedFormat.id} onChange={(id) => chooseFormat(selected, id)} />
               <strong className="detail-price">{money(selectedFormat.price)}</strong>
+              {selected.ingredients && <p className="detail-ingredients"><strong>Ingrédients :</strong> {selected.ingredients}.</p>}
               <p className="small-note">
-                {selected.generated ? "Visuel reconstitué avec l’aide de l’IA : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
+                {selected.generated ? "Image d’illustration créée avec l’aide de l’IA." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. {selected.ingredients ? "Allergènes" : "Ingrédients, allergènes"} et
                 conservation : contactez Céline avant achat.
               </p>
               <button className="button forest" onClick={() => add(selectedFormat)}>
                 <ShoppingBag size={18} /> Ajouter au panier
               </button>
+              {selectedTasting && (
+                <div className="detail-tasting">
+                  <h3>Comment le savourer</h3>
+                  <p>{selectedTasting.serving}</p>
+                  {selectedRecipe && page !== "recettes" && (
+                    <a href={`/recettes#${selectedRecipe.id}`}>Voir la recette : {selectedRecipe.name}</a>
+                  )}
+                  <h3>À goûter aussi</h3>
+                  <div className="detail-also">
+                    {alsoLike.map((product) => (
+                      <button key={product.id} onClick={() => { setSelected(product); productDialog.current?.scrollTo(0, 0); }}>
+                        <img src={product.image} alt="" />
+                        {product.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <a href="tel:+262693867350" className="detail-phone">
                 Une question ? 06 93 86 73 50
               </a>
