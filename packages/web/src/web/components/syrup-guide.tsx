@@ -39,10 +39,11 @@ const botanicalDrafts: Partial<Record<string, { title: string; description: stri
 export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => void }) {
   return (
     <section className="syrup-guide shell" id="guide-des-sirops" aria-labelledby="syrup-guide-title">
-      <a className="retour" href="/?categorie=sirops#collection">
+      <a className="syrup-guide-back" href="/?categorie=sirops#collection">
         <ArrowLeft size={16} aria-hidden="true" /> Retour aux sirops de la boutique
       </a>
-      <div className="page-heading">
+      <div className="syrup-guide-heading">
+        <div className="eyebrow green"><span className="tiny-line" /> SAVEURS & DÉGUSTATION</div>
         <h1 id="syrup-guide-title">Guide des sirops</h1>
         {__SHOW_GUIDE_DRAFTS__ ? (
           <p><strong>Aperçu éditorial — à vérifier avant publication.</strong> Les études et usages traditionnels mentionnés concernent les plantes elles-mêmes, et non les sirops Les Secrets de Céline. Ils ne démontrent aucun effet de nos sirops sur la santé.</p>
@@ -56,9 +57,7 @@ export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => v
           const draft = botanicalDrafts[product.id];
           if (!tasting) return null;
           return (
-            <article key={product.id} className="syrup-guide-card">
-              <img src={product.image} alt="" width={1200} height={1200} loading="lazy" />
-              <div>
+            <article key={product.id} className="syrup-guide-card" style={{ borderInlineStartColor: product.color }}>
               <h3>{draft?.title ?? product.name}</h3>
               {draft ? <p>{draft.description}</p> : (
                 <>
@@ -69,7 +68,6 @@ export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => v
               <button type="button" className="syrup-guide-link" onClick={() => onDiscover(product)} aria-label={`Voir la fiche ${product.name}`}>
                 Voir le sirop <ArrowRight size={14} aria-hidden="true" />
               </button>
-              </div>
             </article>
           );
         })}

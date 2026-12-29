@@ -24,15 +24,9 @@ Les 14 visuels individuels (gelée comprise) utilisent la même police serif gra
 
 Ordre des rubriques : Tout découvrir (ouvert par défaut), Les confitures, Les sirops, Produits phares. La sélection Produits phares reste composée de la gelée de café Bourbon Pointu, de la crème de patate douce violette et du sirop ail gingembre curcuma. Les cartes d’origine sont réutilisées avec leurs visuels, formats et tarifs, sans sortir les produits de leurs catégories.
 
-## Identité « maison » (proposition en cours, à valider)
+## Rubriques ajoutées (proposition)
 
-Aaron a refusé les rendus 3D (« ne fait pas pro ») et préfère les anciennes photos. Il veut une impression de luxe et de qualité.
-
-- **Couleurs** : ivoire `#fbf9f4`, lin `#f2ecdf`, brun café `#2b2019`, or `#86641f` (texte) et `#d9c08a` (sur fond sombre). Pas d'aplats vifs : la couleur vient des photos.
-- **Caractères** : Cormorant Garamond pour les titres, Jost pour le reste. Fichiers dans `public/fonts` (licence OFL).
-- **Formes** : angles droits, filets fins, beaucoup d'espace. Pas de pastilles arrondies ni de motifs décoratifs.
-- **Images** : `/images/luxe` = photos d'origine avec une étiquette redessinée (monogramme officiel, filet or, illustration de l'étiquette d'origine). Étiquettes au stade de projet, non imprimées. Les photos avec l'ancienne étiquette restent dans `/images`. Aucun ingrédient ni bienfait ajouté.
-- **Ton** : sobre et factuel, sans promesse non vérifiée (« d'exception », « le meilleur »).
+Structure inspirée de La Chambre aux Confitures et de Sous Chef (organisation par usage, recettes, coffrets, aide), sans reprise de leurs textes ni de leurs visuels. Accueil : quatre univers en images, six produits puis « Voir les 14 produits », envies (petit-déjeuner, goûter et dessert, verre, cuisine), recherche toujours visible et sans tenir compte des accents, aperçu des recettes, « Comment commander », « Vos questions ». Page `/recettes`. Fiches : conseil de dégustation, recette liée, deux produits du même moment. En-tête fixe ; « Tout découvrir » et « Produits phares » restent des onglets de la collection mais quittent le menu principal. Contenu des dégustations et recettes dans `src/degustation.ts` ; les recettes sont à essayer par Céline avant publication.
 
 ## Lisibilité web
 
