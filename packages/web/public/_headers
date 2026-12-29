@@ -1,0 +1,13 @@
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+
+# Adresse de test : invisible sur Google. Le futur nom de domaine, lui, sera référencé.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://:version-:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
