@@ -55,9 +55,9 @@ const navLinks: { href: string; label: string; category?: CollectionCategory }[]
   { href: "/#contact", label: "Contact" },
 ];
 const univers: { title: string; text: string; image: string; href: string; category?: CollectionCategory }[] = [
-  { title: "Confitures", text: "À tartiner, à partager", image: "/images/mangue-style-coffrets.webp", href: "#collection", category: "confitures" },
+  { title: "Confitures", text: "À tartiner, à partager", image: "/images/confiture-mangue.webp", href: "#collection", category: "confitures" },
   { title: "Sirops", text: "Au verre et en cuisine", image: "/images/bissap-style-coffrets.webp", href: "#collection", category: "sirops" },
-  { title: "Coffrets", text: "Prêts à offrir ou à composer", image: "/images/coffret-gouter-creole.webp", href: "#coffrets" },
+  { title: "Coffrets", text: "Prêts à offrir ou à composer", image: "/images/coffret-gouter-creole-confitures.webp", href: "#coffrets" },
   { title: "Recettes", text: "Des idées toutes simples", image: "/images/hero-tropicale.jpg", href: "/recettes" },
 ];
 // Mélange confitures et sirops affiché avant « Voir tous les produits ».

@@ -30,10 +30,6 @@ const botanicalDrafts: Partial<Record<string, { title: string; description: stri
     title: "Sirop de fleur jaune",
     description: "La fleur jaune réunionnaise (Hypericum lanceolatum) est une plante traditionnellement appréciée dans la pharmacopée créole. Elle contient des flavonoïdes et des polyphénols étudiés pour leurs propriétés antioxydantes. Une plante du patrimoine local qui met à l'honneur la tradition botanique réunionnaise.",
   },
-  clitoria: {
-    title: "Sirop de bleuet",
-    description: "Le bleuet est une fleur appréciée pour ses pigments naturels et ses composés végétaux. Ses anthocyanes et flavonoïdes présentent une activité antioxydante étudiée en laboratoire. Une préparation florale délicate qui valorise la richesse des plantes.",
-  },
 } : {};
 
 export function SyrupGuide({ onDiscover }: { onDiscover: (product: Product) => void }) {

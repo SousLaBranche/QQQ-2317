@@ -42,11 +42,6 @@ export const tastings: Record<string, { moment: Moment; quality?: string; servin
     quality: "Un sirop à découvrir pour ses notes florales.",
     serving: "Versez-en un filet sur une salade de fruits ou dans une limonade maison.",
   },
-  clitoria: {
-    moment: "verre",
-    quality: "Une touche florale pour varier les boissons sans alcool.",
-    serving: "Servez-le dans un verre transparent avec de l’eau pétillante et des glaçons.",
-  },
   "ail-gingembre": {
     moment: "cuisine",
     quality: "Le caractère de l’ail rencontre le piquant du gingembre et les notes terreuses du curcuma.",
