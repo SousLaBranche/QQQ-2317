@@ -24,6 +24,10 @@ Les 14 visuels individuels (gelée comprise) utilisent la même police serif gra
 
 Ordre des rubriques : Tout découvrir (ouvert par défaut), Les confitures, Les sirops, Produits phares. La sélection Produits phares reste composée de la gelée de café Bourbon Pointu, de la crème de patate douce violette et du sirop ail gingembre curcuma. Les cartes d’origine sont réutilisées avec leurs visuels, formats et tarifs, sans sortir les produits de leurs catégories.
 
+## Rubriques ajoutées (proposition)
+
+Structure inspirée de La Chambre aux Confitures et de Sous Chef (organisation par usage, recettes, coffrets, aide), sans reprise de leurs textes ni de leurs visuels. Accueil : quatre univers en images, six produits puis « Voir les 14 produits », envies (petit-déjeuner, goûter et dessert, verre, cuisine), recherche toujours visible et sans tenir compte des accents, aperçu des recettes, « Comment commander », « Vos questions ». Page `/recettes`. Fiches : conseil de dégustation, recette liée, deux produits du même moment. En-tête fixe ; « Tout découvrir » et « Produits phares » restent des onglets de la collection mais quittent le menu principal. Contenu des dégustations et recettes dans `src/degustation.ts` ; les recettes sont à essayer par Céline avant publication.
+
 ## Lisibilité web
 
 Fond beige et typographies conservés. Texte principal noir doux et textes secondaires brun-noir, paragraphes à 15 px, petites légendes à 11–13 px. Titres légèrement renforcés. Texte clair conservé sur les boutons et les visuels foncés.

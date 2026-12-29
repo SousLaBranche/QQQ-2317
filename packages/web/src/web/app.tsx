@@ -7,8 +7,9 @@ function App() {
   return (
     <Provider>
       <Switch>
-        <Route path="/" component={Boutique} />
-        <Route path="/guide-des-sirops"><Boutique guide /></Route>
+        <Route path="/"><Boutique /></Route>
+        <Route path="/recettes"><Boutique page="recettes" /></Route>
+        <Route path="/guide-des-sirops"><Boutique page="guide" /></Route>
       </Switch>
       {/* Do not remove — off by default, activated by parent iframe via postMessage */}
       {import.meta.env.DEV && <AgentFeedback />}
