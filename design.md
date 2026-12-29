@@ -24,9 +24,18 @@ Les 14 visuels individuels (gelée comprise) utilisent la même police serif gra
 
 Ordre des rubriques : Tout découvrir (ouvert par défaut), Les confitures, Les sirops, Produits phares. La sélection Produits phares reste composée de la gelée de café Bourbon Pointu, de la crème de patate douce violette et du sirop ail gingembre curcuma. Les cartes d’origine sont réutilisées avec leurs visuels, formats et tarifs, sans sortir les produits de leurs catégories.
 
-## Rubriques ajoutées (proposition)
+## Identité « lambrequin » (proposition en cours, remplace la palette et les visuels décrits plus haut)
 
-Structure inspirée de La Chambre aux Confitures et de Sous Chef (organisation par usage, recettes, coffrets, aide), sans reprise de leurs textes ni de leurs visuels. Accueil : quatre univers en images, six produits puis « Voir les 14 produits », envies (petit-déjeuner, goûter et dessert, verre, cuisine), recherche toujours visible et sans tenir compte des accents, aperçu des recettes, « Comment commander », « Vos questions ». Page `/recettes`. Fiches : conseil de dégustation, recette liée, deux produits du même moment. En-tête fixe ; « Tout découvrir » et « Produits phares » restent des onglets de la collection mais quittent le menu principal. Contenu des dégustations et recettes dans `src/degustation.ts` ; les recettes sont à essayer par Céline avant publication.
+Aaron a donné carte blanche pour refaire les images, les étiquettes et le site. Motif central : la dentelle des toits créoles (lambrequin), présente en haut de chaque étiquette et entre les grandes sections du site (`/images/v2/lambrequin.svg`, utilisé en masque CSS).
+
+- **Couleurs** : mangue #ffc62e, bissap #8c0f35, encre #3d0a1e, goyave #ffc9d6, lagon #8fd6cd, fond blanc. Chaque produit a sa couleur de scène (`color` dans `catalog.ts`).
+- **Caractères** : Caprasimo pour les titres, les noms de produits et les étiquettes ; Figtree pour le reste. Fichiers dans `public/fonts` (licence OFL).
+- **Étiquettes** : bandeau « Les Secrets de Céline », lambrequin, illustration en papier découpé, nom du produit. Le logo La Réunion, le ruban « Fabrication artisanale », le SIRET et les mentions légales n’y figurent pas : à décider et à compléter avant impression.
+- **Images** : rendus 3D de synthèse dans `/images/v2`, à présenter comme des illustrations tant que les nouvelles étiquettes ne sont pas imprimées. Aucun ingrédient ni bienfait ajouté.
+- **Accueil** : affiche, envies, gamme complète (4 colonnes, 2 sur mobile), coffrets, gelée en vedette, recettes, histoire, commande, questions, contact. « Tout découvrir » et « Produits phares » restent des onglets.
+- **Contenus** : dégustations et recettes dans `src/degustation.ts` ; recettes à essayer par Céline avant publication.
+
+Références étudiées : La Chambre aux Confitures et Sous Chef (organisation), Jammed (une palette et un fruit par parfum), TRIP (entrée par envie), Momofuku Goods et Fly By Jing (recettes à côté des produits).
 
 ## Lisibilité web
 

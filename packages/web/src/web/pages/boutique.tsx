@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Check,
   Flower2,
-  Leaf,
   Mail,
   MapPin,
   Menu,
@@ -54,14 +52,12 @@ const navLinks: { href: string; label: string; category?: CollectionCategory }[]
   { href: "/#histoire", label: "Notre histoire" },
   { href: "/#contact", label: "Contact" },
 ];
-const univers: { title: string; text: string; image: string; href: string; category?: CollectionCategory }[] = [
-  { title: "Confitures", text: "À tartiner, à partager", image: "/images/mangue-style-coffrets.webp", href: "#collection", category: "confitures" },
-  { title: "Sirops", text: "Au verre et en cuisine", image: "/images/bissap-style-coffrets.webp", href: "#collection", category: "sirops" },
-  { title: "Coffrets", text: "Prêts à offrir ou à composer", image: "/images/coffret-gouter-creole.webp", href: "#coffrets" },
-  { title: "Recettes", text: "Des idées toutes simples", image: "/images/hero-tropicale.jpg", href: "/recettes" },
-];
-// Mélange confitures et sirops affiché avant « Voir tous les produits ».
-const previewIds = ["gelee-cafe-bourbon-pointu", "patate", "mangue", "bissap", "faham", "ail-gingembre"];
+const envies: Record<Moment, { text: string; motif: string; color: string }> = {
+  matin: { text: "Mangue passion, citron, ananas", motif: "ananas", color: "#6fcfbd" },
+  dessert: { text: "Patate douce, café, banane", motif: "patate", color: "#ffc62e" },
+  verre: { text: "Bissap, faham, fleurs", motif: "bissap", color: "#ffc9d6" },
+  cuisine: { text: "Ail, gingembre, nigelle", motif: "ail-gingembre", color: "#ff9f45" },
+};
 const pageTitles = { guide: "Guide des sirops", recettes: "Idées recettes" };
 const searchable = (text: string) =>
   text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -74,19 +70,18 @@ function FormatSelect({ product, value, onChange }: {
   const formats = productFormats.get(product.id);
   if (!formats || formats.length < 2) return null;
   return (
-    <label className="product-format">
-      <span>Format</span>
-      <select aria-label={`Format — ${product.name}`} value={value} onChange={(event) => onChange(event.target.value)}>
-        {formats.map((format) => (
-          <option key={format.id} value={format.id}>{format.size} · {money(format.price)}</option>
-        ))}
-      </select>
-    </label>
+    <fieldset className="product-format" aria-label={`Format : ${product.name}`}>
+      {formats.map((format) => (
+        <button key={format.id} type="button" aria-pressed={format.id === value} onClick={() => onChange(format.id)}>
+          {format.size}
+        </button>
+      ))}
+    </fieldset>
   );
 }
 
 function productType(product: Product) {
-  return product.kind === "gelée" ? "GELÉE" : product.category === "confitures" ? "CONFITURE" : "SIROP";
+  return product.kind === "gelée" ? "Gelée" : product.category === "confitures" ? "Confiture" : "Sirop";
 }
 
 function ProductImage({ product }: { product: Product }) {
@@ -106,7 +101,6 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
   });
   const [search, setSearch] = useState("");
   const [moment, setMoment] = useState<Moment | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [cart, setCart] = useState<Cart>(() => {
@@ -224,11 +218,15 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
     setMobileMenu(false);
     document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
   };
-  const matching = productsByCategory[category].filter((product) =>
+  const visible = productsByCategory[category].filter((product) =>
     (!moment || tastings[product.id]?.moment === moment) && searchable(product.name).includes(searchable(search.trim())),
   );
-  const preview = category === "all" && !moment && !search && !showAll;
-  const visible = preview ? products.filter((product) => previewIds.includes(product.id)) : matching;
+  const vedette = products[0];
+  const vedetteFormat = chosenFormat(vedette);
+  const chooseMoment = (id: Moment) => {
+    navigate("all");
+    setMoment(id);
+  };
   const selectedTasting = selected && tastings[selected.id];
   const selectedRecipe = selected && recettes.find((recette) => recette.productId === selected.id);
   const alsoLike = selectedTasting
@@ -236,18 +234,11 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
     : [];
   return (
     <>
-      <div className="announcement">
-        <span>Un petit goût de La Réunion, un grand moment de douceur.</span>
-        <span>
-          <MapPin size={12} /> Saint-Joseph · La Réunion
-        </span>
-      </div>
-      <header className="header shell" id="accueil">
+      <p className="announcement">Livraison à {DELIVERY_LOCATIONS}</p>
+      <header className="header" id="accueil">
+        <div className="shell">
         <a href={page ? "/" : "#accueil"} className="brand">
-          <img className="brand-mark" src="/images/monogramme-celine.png" alt="" width={242} height={284} />
-          <span>
-            Les Secrets de Céline<small>CONFITURES & SIROPS</small>
-          </span>
+          Les Secrets de Céline
         </a>
         <nav className={mobileMenu ? "nav mobile-open" : "nav"}>
           {navLinks.map(({ href, label, category: target }) => (
@@ -288,6 +279,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
             <Menu />
           </button>
         </div>
+        </div>
       </header>
       <main>
         {page === "guide" ? (
@@ -296,54 +288,22 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
           <RecettesPage onDiscover={setSelected} />
         ) : (
           <>
-            <section className="hero shell">
+            <section className="hero">
               <div className="hero-copy">
-                <div className="eyebrow">
-                  <span className="tiny-line" /> UNE ÎLE. MILLE SAVEURS.
-                </div>
-                <h1>
-                  Les secrets
-                  <br />
-                  de Céline<span>Une île à savourer.</span>
-                </h1>
-                <p>
-                  Des confitures gourmandes, des sirops surprenants.
-                  <br className="desktop-br" /> Et toute la douceur de La Réunion, dans un petit pot.
-                </p>
-                <button className="button lemon" onClick={() => navigate("confitures")}>
-                  Découvrir les confitures <ArrowRight size={18} />
-                </button>
-                <a className="hero-gift" href="#coffrets">Offrir un coffret</a>
-                <div className="hero-location">
-                  <MapPin size={15} /> Saint-Joseph · La Réunion
+                <h1>La Réunion, à la petite cuillère</h1>
+                <p>Les confitures, la gelée et les sirops de Céline, à Saint-Joseph.</p>
+                <div className="hero-actions">
+                  <button className="button dark" onClick={() => navigate("all")}>Voir la boutique</button>
+                  <a className="button light" href="#coffrets">Offrir un coffret</a>
                 </div>
               </div>
-              <div className="hero-photo">
-                <img
-                  src="/images/douceurs-ambiance.jpg"
-                  alt="Composition d’ambiance tropicale de confitures, sirops, mangue et fruits de la passion"
-                />
-                <span className="hero-note">Les petits plaisirs font les grands bonheurs.</span>
-                <button
-                  className="scroll-circle"
-                  aria-label="Voir la collection"
-                  onClick={() => navigate("all")}
-                >
-                  <ArrowDown size={24} />
-                </button>
-              </div>
+              <img
+                src="/images/v2/hero.webp"
+                alt="Illustration de la gamme : confitures mangue passion, patate douce et ananas, entourées de sirops"
+                width={2400}
+                height={1344}
+              />
             </section>
-            <div className="values shell">
-              <span>
-                <Leaf /> Des saveurs à découvrir
-              </span>
-              <span>
-                <Flower2 /> Confitures & sirops de Céline
-              </span>
-              <span>
-                <MapPin /> Livraison à {DELIVERY_LOCATIONS}
-              </span>
-            </div>
             {orderId && order.data?.status !== "PAID" && (
               <div className="order-status shell">
                 {order.isLoading
@@ -358,26 +318,20 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                 </button>
               </div>
             )}
-            <nav className="univers shell" aria-label="Nos univers">
-              {univers.map(({ title, text, image, href, category: target }) => (
-                <a key={title} href={href} onClick={target ? () => navigate(target) : undefined}>
-                  <img src={image} alt="" width={600} height={600} />
-                  <span><strong>{title}</strong>{text}</span>
-                </a>
-              ))}
-            </nav>
-            <section className="collection shell" id="collection">
-              <div className="section-heading">
-                <div>
-                  <div className="eyebrow green">LES PETITS BONHEURS EN POT</div>
-                  <h2>Une collection pleine de soleil</h2>
-                </div>
-                <p>
-                  Des fruits, des fleurs, des découvertes.
-                  <br />
-                  Trouvez votre prochaine douceur.
-                </p>
+            <section className="envies shell" aria-labelledby="envies-title">
+              <h2 id="envies-title">De quoi avez-vous envie&nbsp;?</h2>
+              <div>
+                {moments.map(({ id, label }) => (
+                  <button key={id} style={{ background: envies[id].color }} onClick={() => chooseMoment(id)}>
+                    <strong>{label}</strong>
+                    <span>{envies[id].text}</span>
+                    <img src={`/images/v2/motif-${envies[id].motif}.svg`} alt="" width={300} height={300} />
+                  </button>
+                ))}
               </div>
+            </section>
+            <section className="collection shell" id="collection" aria-labelledby="collection-title">
+              <h2 id="collection-title">Toute la gamme</h2>
               <div className="collection-toolbar">
                 <div className="tabs" role="tablist" aria-label="Catégories de produits">
                   {collectionTabs.map(({ id, label }) => (
@@ -395,11 +349,10 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                     </button>
                   ))}
                 </div>
-                <span className="collection-count" aria-live="polite">{matching.length} {matching.length > 1 ? "douceurs" : "douceur"} à découvrir</span>
+                <span className="collection-count" aria-live="polite">{visible.length} {visible.length > 1 ? "produits" : "produit"}</span>
               </div>
               <div className="collection-filters">
                 <fieldset className="moment-chips" aria-label="Choisir selon le moment">
-                  <span>Une envie…</span>
                   {moments.map(({ id, label }) => (
                     <button
                       key={id}
@@ -434,25 +387,11 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                   const format = chosenFormat(p);
                   return (
                     <article className="product" key={p.id}>
-                      <button
-                        className={p.generated ? "product-image reconstructed-image" : "product-image"}
-                        onClick={() => setSelected(p)}
-                        aria-label={`Découvrir ${p.name}`}
-                      >
+                      <button className="product-image" onClick={() => setSelected(p)} aria-label={`Découvrir ${p.name}`}>
                         <ProductImage product={p} />
-                        <span className="size-pill">{format.size}</span>
-                        {p.generated && <span className="visual-caption">Visuel reconstitué</span>}
-                        {p.id === featuredIds[0] && (category === "phares" || category === "confitures") && (
-                          <span className="discovery-pill">À découvrir</span>
-                        )}
                       </button>
-                      <div className="product-type">
-                        {productType(p)}
-                      </div>
-                      <button className="product-name" onClick={() => setSelected(p)}>
-                        {p.name}
-                      </button>
-                      <p>{p.note.split("\n\n")[0]}</p>
+                      <div className="product-type">{productType(p)}, {format.size}</div>
+                      <h3><button onClick={() => setSelected(p)}>{p.name}</button></h3>
                       <FormatSelect product={p} value={format.id} onChange={(id) => chooseFormat(p, id)} />
                       <div className="product-bottom">
                         <strong>{money(format.price)}</strong>
@@ -463,12 +402,13 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                     </article>
                   );
                 })}
+                {visible.length === products.length && (
+                  <a className="product-gift" href="#coffrets">
+                    <img src="/images/v2/coffret-gouter-creole.webp" alt="" loading="lazy" />
+                    <span><strong>Vous n’arrivez pas à choisir&nbsp;?</strong>Réunissez-les dans un coffret <ArrowRight size={18} aria-hidden="true" /></span>
+                  </a>
+                )}
               </div>
-              {preview && (
-                <button className="button forest show-all" onClick={() => setShowAll(true)}>
-                  Voir les {products.length} produits <ArrowDown size={18} />
-                </button>
-              )}
               {!visible.length && (
                 <div className="empty-results">
                   Aucune saveur ne correspond à votre recherche.
@@ -483,29 +423,24 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                   </button>
                 </div>
               )}
-              <div className="collection-footer">
-                <span>Petit format, grand plaisir. À offrir… ou à garder pour soi.</span>
-                <Leaf size={20} />
-              </div>
+              <p className="visuels-note">Visuels d’illustration : l’étiquette et la couleur du produit reçu peuvent différer.</p>
             </section>
             <Coffrets onAdd={addCoffret} />
-            <RecettesApercu />
-            <section className="story shell" id="histoire">
-              <div className="story-image">
-                <img
-                  src="/images/hero-tropicale.jpg"
-                  alt="Composition tropicale de fruits, confitures et sirops — composition d’ambiance"
-                  loading="lazy"
-                />
-                <span>Les vraies douceurs de Céline.</span>
+            <section className="vedette" aria-labelledby="vedette-title">
+              <img src={vedette.image} alt="" loading="lazy" />
+              <div>
+                <h2 id="vedette-title">{vedette.name}</h2>
+                <p>{vedette.note}</p>
+                <FormatSelect product={vedette} value={vedetteFormat.id} onChange={(id) => chooseFormat(vedette, id)} />
+                <button className="button dark" onClick={() => add(vedetteFormat)}>
+                  Ajouter au panier, {money(vedetteFormat.price)}
+                </button>
               </div>
-              <div className="story-copy">
-                <div className="eyebrow green">DE SAINT-JOSEPH, AVEC DOUCEUR</div>
-                <h2>
-                  Derrière chaque pot,
-                  <br />
-                  un secret à partager.
-                </h2>
+            </section>
+            <RecettesApercu />
+            <section className="story" id="histoire" aria-labelledby="histoire-title">
+              <div>
+                <h2 id="histoire-title">Derrière chaque pot, un secret à partager</h2>
                 <p>
                   Bienvenue chez Les Secrets de Céline. À Saint-Joseph, à La Réunion, Céline vous fait
                   découvrir ses confitures et ses sirops : des associations tropicales, des fleurs et
@@ -515,31 +450,28 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
                   Une envie de goûter, une question sur une recette ou un cadeau à composer ? Le plus
                   simple, c’est d’en parler ensemble.
                 </p>
-                <a href="tel:+262693867350" className="text-link">
-                  Échanger avec Céline <ArrowRight size={18} />
-                </a>
+                <a href="tel:+262693867350" className="button dark">Appeler Céline</a>
               </div>
+              <img
+                src="/images/v2/famille.webp"
+                alt="Illustration de deux confitures et de deux sirops de Céline"
+                loading="lazy"
+              />
             </section>
             <CommentCommander />
             <DeliveryGuide />
             <Questions />
-            <section className="contact shell" id="contact">
-              <Flower2 size={42} strokeWidth={1} />
-              <div>
-                <div className="eyebrow">ON EN PARLE ?</div>
-                <h2>Votre prochaine douceur vous attend.</h2>
-                <p>Livraison à {DELIVERY_LOCATIONS}.</p>
-                <p>{DELIVERY_EXPANSION}</p>
-                <p>Pour commander par e-mail : <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-              </div>
-              <a className="button lemon" href="tel:+262693867350">
-                <Phone size={17} /> 06 93 86 73 50
-              </a>
+            <section className="contact" id="contact" aria-labelledby="contact-title">
+              <h2 id="contact-title">Une envie, une question ?</h2>
+              <a className="contact-phone" href="tel:+262693867350">06 93 86 73 50</a>
+              <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <p>{DELIVERY_EXPANSION}</p>
             </section>
           </>
         )}
       </main>
-      <footer className="footer shell">
+      <footer className="footer">
+        <div className="shell">
         <div>
           <a href={page ? "/" : "#accueil"} className="footer-brand">
             <img src="/images/logo-les-secrets-de-celine.png" alt="Les Secrets de Céline" width={407} height={393} loading="lazy" />
@@ -574,6 +506,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
             Informations de la boutique
           </button>
         </div>
+        </div>
       </footer>
       {toast && (
         <output className="toast">
@@ -603,22 +536,22 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
             >
               <X />
             </button>
-            <div className={selected.generated ? "detail-image reconstructed-detail" : "detail-image"}>
+            <div className="detail-image" style={{ background: selected.color }}>
               <ProductImage product={selected} />
             </div>
             <div className="detail-copy">
-              <div className="eyebrow green">
-                {productType(selected)} · {selectedFormat.size}
+              <div className="product-type">
+                {productType(selected)}, {selectedFormat.size}
               </div>
               <h2>{selected.name}</h2>
               <p>{selected.note}</p>
               <FormatSelect product={selected} value={selectedFormat.id} onChange={(id) => chooseFormat(selected, id)} />
               <strong className="detail-price">{money(selectedFormat.price)}</strong>
               <p className="small-note">
-                {selected.generated ? "Visuel reconstitué avec l’aide de l’IA : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
+                {selected.generated ? "Image de synthèse : présentation, couleur et étiquette illustratives, non contractuelles." : "Photo du produit fournie par Céline. Le format photographié peut différer du petit format proposé."} Format choisi : {selectedFormat.size}. Ingrédients, allergènes et
                 conservation : contactez Céline avant achat.
               </p>
-              <button className="button forest" onClick={() => add(selectedFormat)}>
+              <button className="button dark" onClick={() => add(selectedFormat)}>
                 <ShoppingBag size={18} /> Ajouter au panier
               </button>
               {selectedTasting && (
@@ -648,21 +581,20 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
       </dialog>
       <dialog ref={cartDialog} className="cart-dialog" onCancel={() => setCartOpen(false)}>
         <div className="cart-head">
-          <div className="eyebrow green">VOS PETITS BONHEURS</div>
+          <h2>
+            Votre panier <span>({count})</span>
+          </h2>
           <button aria-label="Fermer le panier" onClick={() => setCartOpen(false)}>
             <X />
           </button>
         </div>
-        <h2>
-          Votre panier <span>({count})</span>
-        </h2>
         {count === 0 ? (
           <div className="empty-cart">
             <ShoppingBag size={45} strokeWidth={1} />
             <h3>Une petite douceur ?</h3>
             <p>Votre panier attend ses premières saveurs.</p>
             <button
-              className="button forest"
+              className="button dark"
               onClick={() => {
                 setCartOpen(false);
                 navigate("all");
@@ -741,12 +673,12 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
             )}
             <div className="checkout-note">
               <p>Céline vous confirme la commande et le créneau de livraison par téléphone ou par e-mail. Le paiement en ligne n’est pas disponible.</p>
-              <a href="tel:+262693867350" className="button forest">
+              <a href="tel:+262693867350" className="button dark">
                 <Phone size={17} /> Commander par téléphone
               </a>
             </div>
             <div className="checkout-note">
-              <a className="button forest" href={orderEmailHref}>
+              <a className="button dark" href={orderEmailHref}>
                 <Mail size={17} /> Commander par e-mail
               </a>
               <p><a className="contact-email" href={orderEmailHref}>{CONTACT_EMAIL}</a></p>
@@ -762,7 +694,7 @@ export default function Boutique({ page }: { page?: keyof typeof pageTitles }) {
         <Flower2 size={32} />
         <h2>Les Secrets de Céline</h2>
         <p>{info}</p>
-        <button className="button forest" onClick={() => setInfo("")}>
+        <button className="button dark" onClick={() => setInfo("")}>
           Fermer
         </button>
       </dialog>
