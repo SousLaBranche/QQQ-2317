@@ -18,9 +18,7 @@ Forfaits indicatifs par commune au panier : Saint-Joseph et Saint-Pierre à 5 �
 
 ## Étiquettes des confitures et des sirops
 
-Confitures et gelée (demande d’Aaron) : textes en Cormorant Garamond agrandis, filet doré, pot plus proche ; logo La Réunion, ruban et illustrations conservés. Images `confiture-<id>.webp` et `coffret-<nom>-confitures.webp`. Le reste de ce paragraphe décrit les étiquettes précédentes et les sirops.
-
-Les visuels individuels utilisent la même police serif grasse, inspirée du pot « Crème Patate Douce » du coffret Goûter Créole. Le titre de l’étiquette Faham est agrandi pour un meilleur équilibre visuel. Sur l’étiquette de la gelée, « Gelée de café » et « Bourbon Pointu » sont en noir ; « Vanille Bourbon » reste en rouge. Le pot individuel reprend l’illustration de patate douce et vanille extraite du coffret, agrandie pour occuper davantage l’étiquette. Le logo La Réunion et le ruban « Fabrication artisanale » sont conservés, sans réintroduire les petites mentions retirées des confitures. Les autres mentions des sirops, les images des coffrets et la typographie du site sont inchangées.
+Les 13 visuels individuels (gelée comprise) utilisent la même police serif grasse, inspirée du pot « Crème Patate Douce » du coffret Goûter Créole. Le titre de l’étiquette Faham est agrandi pour un meilleur équilibre visuel. Sur l’étiquette de la gelée, « Gelée de café » et « Bourbon Pointu » sont en noir ; « Vanille Bourbon » reste en rouge. Le pot individuel reprend l’illustration de patate douce et vanille extraite du coffret, agrandie pour occuper davantage l’étiquette. Le logo La Réunion et le ruban « Fabrication artisanale » sont conservés, sans réintroduire les petites mentions retirées des confitures. Les autres mentions des sirops, les images des coffrets et la typographie du site sont inchangées.
 
 ## Produits phares
 

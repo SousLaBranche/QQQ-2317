@@ -10,9 +10,9 @@ export type Coffret = {
 };
 
 export const coffrets: readonly Coffret[] = [
-  { id: "duo-soleil", name: "Duo Soleil", label: "Le petit cadeau", image: "/images/coffret-duo-soleil-confitures.webp", defaultIds: ["mangue", "fleur-jaune"], giftFee: 240 },
-  { id: "gouter-creole", name: "Goûter Créole", label: "Le coffret à l’honneur", image: "/images/coffret-gouter-creole-confitures.webp", defaultIds: ["ananas-100g", "patate", "bissap"], giftFee: 390 },
-  { id: "signature-celine", name: "Signature Céline", label: "Le duo signature", image: "/images/coffret-signature-celine-confitures.webp", defaultIds: ["banane-100g", "faham"], giftFee: 440 },
+  { id: "duo-soleil", name: "Duo Soleil", label: "Le petit cadeau", image: "/images/coffret-duo-soleil.webp", defaultIds: ["mangue", "fleur-jaune"], giftFee: 240 },
+  { id: "gouter-creole", name: "Goûter Créole", label: "Le coffret à l’honneur", image: "/images/coffret-gouter-creole.webp", defaultIds: ["ananas-100g", "patate", "bissap"], giftFee: 390 },
+  { id: "signature-celine", name: "Signature Céline", label: "Le duo signature", image: "/images/coffret-signature-celine.webp", defaultIds: ["banane-100g", "faham"], giftFee: 440 },
 ];
 
 export const jams = purchasableProducts.filter((product) => product.category === "confitures");
