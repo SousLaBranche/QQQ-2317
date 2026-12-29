@@ -3,9 +3,8 @@
 const securityHeaders = {
   "Content-Security-Policy": [
     "default-src 'self'",
-    // r.lilstts.com: Runable's visit statistics (public/runable.js)
-    "img-src 'self' data: blob: https://r.lilstts.com",
-    "connect-src 'self' https://r.lilstts.com",
+    "img-src 'self' data: blob:",
+    "connect-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "object-src 'none'",
     "base-uri 'self'",
